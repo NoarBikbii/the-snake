@@ -16,6 +16,22 @@ LEFT = (-1, 0)
 RIGHT = (1, 0)
 DIRECTIONS = (UP, DOWN, LEFT, RIGHT)
 
+
+KEY_TO_DIRECTION = {
+    (UP, pg.K_UP): UP,
+    (LEFT, pg.K_UP): UP,
+    (RIGHT, pg.K_UP): UP,
+    (DOWN, pg.K_DOWN): DOWN,
+    (LEFT, pg.K_DOWN): DOWN,
+    (RIGHT, pg.K_DOWN): DOWN,
+    (UP, pg.K_LEFT): LEFT,
+    (DOWN, pg.K_LEFT): LEFT,
+    (RIGHT, pg.K_LEFT): LEFT,
+    (UP, pg.K_RIGHT): RIGHT,
+    (DOWN, pg.K_RIGHT): RIGHT,
+    (LEFT, pg.K_RIGHT): RIGHT
+}
+
 # Цвета игры:
 BOARD_BACKGROUND_COLOR = (0, 0, 0)
 APPLE_COLOR = (255, 0, 0)
@@ -48,11 +64,13 @@ class GameObject:
         Если цвет не передан используем цвет объекта.
         """
         rect = pg.Rect(position, (GRID_SIZE, GRID_SIZE))
-        pg.draw.rect(screen, color if color else self.body_color, rect)
+        pg.draw.rect(screen, color or self.body_color, rect)
 
     def draw(self):
         """Отрисовка объектов. Предсказание ошибки."""
-        raise NotImplementedError('Метод draw не определён в подклассе')
+        raise NotImplementedError(
+            f'Метод draw не реализован в классе {self.__class__.__name__}'
+        )
 
 
 class Apple(GameObject):
@@ -122,22 +140,6 @@ class Snake(GameObject):
         self.positions = [self.position]
         self.direction = choice(DIRECTIONS)
         self.next_direction = None
-
-
-KEY_TO_DIRECTION = {
-    (UP, pg.K_UP): UP,
-    (LEFT, pg.K_UP): UP,
-    (RIGHT, pg.K_UP): UP,
-    (DOWN, pg.K_DOWN): DOWN,
-    (LEFT, pg.K_DOWN): DOWN,
-    (RIGHT, pg.K_DOWN): DOWN,
-    (UP, pg.K_LEFT): LEFT,
-    (DOWN, pg.K_LEFT): LEFT,
-    (RIGHT, pg.K_LEFT): LEFT,
-    (UP, pg.K_RIGHT): RIGHT,
-    (DOWN, pg.K_RIGHT): RIGHT,
-    (LEFT, pg.K_RIGHT): RIGHT
-}
 
 
 def handle_keys(snake):
